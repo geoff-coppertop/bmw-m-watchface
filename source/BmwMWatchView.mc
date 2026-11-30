@@ -272,10 +272,10 @@ class BmwMWatchView extends WatchUi.WatchFace {
         dc.setPenWidth(pen);
         dc.setColor(Theme.dimOf(color), Graphics.COLOR_TRANSPARENT);
         dc.drawArc(cx, cy, R, Graphics.ARC_COUNTER_CLOCKWISE, 240, 300);
-        if (frac > 1.0) { frac = 1.0; }
-        if (frac > 0.01) {
+        var span = Geometry.fillDegrees(frac);      // whole degrees, at least 1 for any progress
+        if (span > 0) {
             dc.setColor(tone(color), Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(cx, cy, R, Graphics.ARC_COUNTER_CLOCKWISE, 240, 240 + 60 * frac);
+            dc.drawArc(cx, cy, R, Graphics.ARC_COUNTER_CLOCKWISE, 240, 240 + span);
         }
         dc.setPenWidth(1);
     }

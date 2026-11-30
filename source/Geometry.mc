@@ -15,6 +15,18 @@ module Geometry {
         return (r * 0.2 / 99.0 * 36 * 0.866 + 0.5).toNumber();
     }
 
+    // The length, in whole degrees, of a ring's fill: the 60 degree track times the fraction, 0 to 60.
+    // Whole degrees, because drawArc rounds its angles, and an arc whose two ends round to the same
+    // angle is drawn as a FULL circle: a ring with only 1.6% filled (123 of 7500 steps) came out as a
+    // bright blue circle. So any progress at all is at least 1 degree, and none at all is 0 (draw no
+    // arc).
+    function fillDegrees(frac as Float) as Number {
+        if (frac <= 0.0) { return 0; }
+        var d = (60 * frac).toNumber();
+        if (d < 1) { return 1; }
+        return d > 60 ? 60 : d;
+    }
+
     // Where the major ticks start (their inner end), measured from the dial centre.
     function tickInnerR(r as Number) as Float {
         return (r - Theme.TICK_INSET) - r * Theme.TICK_MAJOR;

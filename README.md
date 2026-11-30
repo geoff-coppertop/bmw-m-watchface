@@ -139,7 +139,7 @@ vary slightly.
 ## Tests
 
 The logic that does not need the watch is split into small modules (`Geometry`, `Logo`, `Stats`,
-`Units`, `Theme`) and covered by Connect IQ unit tests in `source/tests/`: 25 tests for the touch
+`Units`, `Theme`) and covered by Connect IQ unit tests in `source/tests/`: 26 tests for the touch
 hit-testing, the badge geometry, number formatting, the unit conversion and the theme mappings.
 Drawing code and anything that reads live watch data is not tested.
 
@@ -253,6 +253,11 @@ Compiled and run on a Venu X1 and in the Windows simulator; the unit tests pass.
     frame to about 10% of the pixels lit, so watch for the watch dimming or blanking it.
   If the setting does not show up in Garmin Connect for a sideloaded face, change the default in
   `resources/properties/properties.xml` and rebuild.
+- Ring fills: a ring with only a sliver filled (123 of 7500 steps, 1.6%) was drawn as a full bright
+  circle on the watch, because `drawArc` rounds its angles and an arc whose ends round to the same
+  angle is a full circle. The fill length now comes from `Geometry.fillDegrees` (whole degrees, at
+  least 1 for any progress, never a zero-length arc). Any other arc drawn from a computed angle
+  should go through the same care.
 - Check on the watch that the Units setting appears in Garmin Connect and that changing it
   redraws the face (`onSettingsChanged`).
 - Layout clearances (date and battery against the ticks, the ring band against the ticks) were

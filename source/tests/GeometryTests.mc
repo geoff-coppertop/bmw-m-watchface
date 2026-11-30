@@ -71,3 +71,15 @@ function geometryTouchRadiusComesFromTheTheme(logger as Test.Logger) as Boolean 
     Test.assert(Geometry.hitTest(224 + edge + 2, 243, 448, 486, 220) == null);       // just outside
     return true;
 }
+
+(:test)
+function geometryRingFillIsNeverAZeroLengthArc(logger as Test.Logger) as Boolean {
+    Test.assertEqual(Geometry.fillDegrees(0.0), 0);              // nothing: no arc
+    Test.assertEqual(Geometry.fillDegrees(-0.5), 0);
+    Test.assertEqual(Geometry.fillDegrees(0.0164), 1);           // 123 / 7500 steps: 0.98 degrees would round to nothing
+    Test.assertEqual(Geometry.fillDegrees(0.001), 1);            // any progress shows at least a degree
+    Test.assertEqual(Geometry.fillDegrees(0.5), 30);
+    Test.assertEqual(Geometry.fillDegrees(1.0), 60);
+    Test.assertEqual(Geometry.fillDegrees(1.5), 60);             // over the goal: the full track, no more
+    return true;
+}
