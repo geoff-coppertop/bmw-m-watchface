@@ -83,11 +83,13 @@ module Theme {
         return (r << 16) | (g << 8) | b;
     }
 
-    // The colour of each of the three dial rings.
+    // The colour of each of the three dial rings, in the M emblem's left-to-right order, which is
+    // also the rings' top-to-bottom order and the activity card's row order: body battery is the
+    // blue slot, active minutes the navy one, steps the red one.
     function metricColor(kind as Symbol) as Number {
-        if (kind == :steps) { return BLUE; }
+        if (kind == :body) { return BLUE; }
         if (kind == :active) { return NAVY; }
-        if (kind == :body) { return RED; }
+        if (kind == :steps) { return RED; }
         return WHITE;
     }
 

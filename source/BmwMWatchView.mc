@@ -237,17 +237,17 @@ class BmwMWatchView extends WatchUi.WatchFace {
     // Three M-colour activity rings inside the lower half of the dial. Each ring is a dim
     // track in a dark tint of the colour that fills to the bright colour. Top to bottom they
     // run in the M emblem's order, blue, navy, red, and the card lists them the same way:
-    //   inner (top)  light blue = steps, middle dark blue = active minutes,
-    //   outer (bottom) red      = body battery
+    //   inner (top)    light blue = body battery, middle dark blue = active minutes,
+    //   outer (bottom) red        = steps
     private function drawBezel(dc as Dc, cx as Numeric, cy as Numeric, r as Numeric) as Void {
         // Ring bars are as wide as the M badge stripes, with the same 2 px gap
         // between bars and between the outer ring and the major ticks.
         var w = Geometry.ringWidth(r);
         var pitch = w + Theme.GAP;
         var ringR = Geometry.ringOuterR(r);
-        drawRing(dc, cx, cy, ringR,             w, _snap.bodyFrac, Theme.metricColor(:body));
+        drawRing(dc, cx, cy, ringR,             w, _snap.stepsFrac, Theme.metricColor(:steps));
         drawRing(dc, cx, cy, ringR - pitch,     w, _snap.activeFrac, Theme.metricColor(:active));
-        drawRing(dc, cx, cy, ringR - 2 * pitch, w, _snap.stepsFrac, Theme.metricColor(:steps));
+        drawRing(dc, cx, cy, ringR - 2 * pitch, w, _snap.bodyFrac, Theme.metricColor(:body));
 
         // minute / hour ticks
         for (var i = 0; i < 60; i++) {

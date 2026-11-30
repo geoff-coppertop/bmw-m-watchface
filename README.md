@@ -25,7 +25,7 @@ simulator screenshots. They are generated from `source/Theme.mc` by
   pivot. In the watch's low-power (always-on) draw, the colours are dimmed to 60% and the second hand is dropped.
 - M badge at 12 o'clock, centred between the roundel and the 12 o'clock tick, drawn from the flat M logo's geometry.
 - Three activity rings inside the lower dial, in the badge colours:
-  steps (blue), weekly active minutes (navy) and body battery (red). Top to bottom they run in the
+  body battery (blue), weekly active minutes (navy) and steps (red). Top to bottom they run in the
   M emblem's left-to-right order, blue, navy, red, and the activity card lists them the same way.
 - Two readouts on one arc, the same distance from the centre as the middle ring: the date at
   3 o'clock, and the watch battery at 9 o'clock as a simple icon that empties as the battery
@@ -37,7 +37,7 @@ simulator screenshots. They are generated from `source/Theme.mc` by
   - Battery: `Battery` (%) and `Time left` (days), plus `Status: Charging` when charging.
   - Roundel: `Current HR` and `Resting HR` (bpm), `Breathing` (brpm) and `Stress` (a 0 to 100 score
     with its band: resting, low, medium, high).
-  - Rings: `Steps`, `Active` (minutes this week) and `Body battery` (/ 100), each row marked with a
+  - Rings: `Body battery` (/ 100), `Active` (minutes this week) and `Steps`, each row marked with a
     slanted M stripe in its ring's colour.
 
   Touch anywhere to dismiss a card; it also goes after three seconds (a watch face cannot keep the screen awake, so a short card is less likely to meet the screen timeout). The temperature is not on the

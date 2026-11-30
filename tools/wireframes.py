@@ -67,7 +67,7 @@ TOUCH_R, TOUCH_ARC_ANGLE = num("TOUCH_R"), num("TOUCH_ARC_ANGLE")
 TOUCH_RING_OUT, TOUCH_RING_IN = num("TOUCH_RING_OUT"), num("TOUCH_RING_IN")
 DIM = {BLUE: BLUE_DIM, NAVY: NAVY_DIM, RED: RED_DIM}
 # Theme.metricColor(): one colour per metric everywhere
-METRIC = {"steps": BLUE, "active": NAVY, "body": RED}
+METRIC = {"body": BLUE, "active": NAVY, "steps": RED}      # Theme.metricColor
 
 # pixel sizes per Theme font role: the vector font sizes the watch face uses
 FONT_PX = {"label": num("FONT_PX_LABEL"), "value": num("FONT_PX_VALUE"), "title": num("FONT_PX_TITLE")}
@@ -198,7 +198,7 @@ def draw_card(s, kind):
                                            ("Feels like", "16&#176;C"), ("High / low", "20&#176; / 9&#176;C")]),
         "hr": ("", [("Current HR", "72 bpm"), ("Resting HR", "52 bpm"), ("Breathing", "14 brpm"),
                           ("Stress", "34 &#183; low")]),
-        "activity": ("", [("Steps", "6214 / 10000"), ("Active", "68 / 150 min"), ("Body battery", "78 / 100")]),
+        "activity": ("", [("Body battery", "78 / 100"), ("Active", "68 / 150 min"), ("Steps", "6214 / 10000")]),
     }[kind]
     hv = FONT_PX["value"]                                 # line height: the font size (getFontHeight)
     y = top + (ch - ((len(rows) - 1) * CARD_ROW_PITCH + hv)) / 2
@@ -208,7 +208,8 @@ def draw_card(s, kind):
         if kind == "activity":                            # a slanted M stripe in the ring's colour
             k = CARD_SWATCH_H / 99.0                      # Logo.stripePoints(0, ...): the M's first stripe
             s.poly([(lx + 57 * k, ry - CARD_SWATCH_H / 2), (lx + 93 * k, ry - CARD_SWATCH_H / 2),
-                    (lx + 36 * k, ry + CARD_SWATCH_H / 2), (lx, ry + CARD_SWATCH_H / 2)], [BLUE, NAVY, RED][i])
+                    (lx + 36 * k, ry + CARD_SWATCH_H / 2), (lx, ry + CARD_SWATCH_H / 2)],
+                   [METRIC["body"], METRIC["active"], METRIC["steps"]][i])
             lx += 93 * k + CARD_SWATCH_GAP
         s.text(lx, ry, n, "label", GREY, "start")
         s.text(left + CARD_W - CARD_PAD, ry, v, "value", WHITE, "end")
@@ -217,7 +218,7 @@ def draw_card(s, kind):
 def dial_into(s, ox, oy, zones=False, card=None):
     screen(s, ox, oy)
     # ring track + fill: a 60 degree wedge, 240..300, fill runs left to right
-    for i, (c, frac) in enumerate([(METRIC["body"], .78), (METRIC["active"], .45), (METRIC["steps"], .62)]):
+    for i, (c, frac) in enumerate([(METRIC["steps"], .62), (METRIC["active"], .45), (METRIC["body"], .78)]):
         rad = RING_OUT - i * PITCH
         s.arc(CX, CY, rad, 240, 300, DIM[c], RING_W)
         s.arc(CX, CY, rad, 240, 240 + 60 * frac, c, RING_W)

@@ -73,15 +73,16 @@ class Cards {
             var info = ActivityMonitor.getInfo();
             var wk = info.activeMinutesWeek;
             var bb = Vitals.bodyBattery(true);
-            names.add("Steps");
-            vals.add((info.steps == null) ? "--" : info.steps.toString()
-                + ((info.stepGoal != null) ? " / " + info.stepGoal.toString() : ""));
+            // top to bottom in the emblem's order (blue, navy, red), as the rings run
+            names.add("Body battery");
+            vals.add((bb == null ? "--" : bb.toString()) + " / 100");
             names.add("Active");
             vals.add(((wk == null) ? "--" : wk.total.toString()
                 + ((info.activeMinutesWeekGoal != null) ? " / " + info.activeMinutesWeekGoal.toString() : "")) + " min");
-            names.add("Body battery");
-            vals.add((bb == null ? "--" : bb.toString()) + " / 100");
-            colors = [Theme.metricColor(:steps), Theme.metricColor(:active), Theme.metricColor(:body)] as Array<Number>;
+            names.add("Steps");
+            vals.add((info.steps == null) ? "--" : info.steps.toString()
+                + ((info.stepGoal != null) ? " / " + info.stepGoal.toString() : ""));
+            colors = [Theme.metricColor(:body), Theme.metricColor(:active), Theme.metricColor(:steps)] as Array<Number>;
         }
         return new CardContent(names, vals, colors);
     }
