@@ -25,7 +25,8 @@ simulator screenshots. They are generated from `source/Theme.mc` by
   pivot. In the watch's low-power (always-on) draw, the colours are dimmed to 60% and the second hand is dropped.
 - M badge at 12 o'clock, centred between the roundel and the 12 o'clock tick, drawn from the flat M logo's geometry.
 - Three activity rings inside the lower dial, in the badge colours:
-  steps (blue), weekly active minutes (navy) and body battery (red).
+  steps (blue), weekly active minutes (navy) and body battery (red). Top to bottom they run in the
+  M emblem's left-to-right order, blue, navy, red, and the activity card lists them the same way.
 - Two readouts on one arc, the same distance from the centre as the middle ring: the date at
   3 o'clock, and the watch battery at 9 o'clock as a simple icon that empties as the battery
   drains (red below 20%). The temperature is not on the dial.
@@ -174,9 +175,9 @@ Everything visual comes from `source/Theme.mc`, so a change there changes the wh
 - **Colours:** exactly eight, plus black for the background. The three BMW M logo
   colours (blue `0066B1`, navy `003C78`, red `E32618`), a muted tint of each for empty
   tracks, white, and one grey `999999` for secondary text.
-- **Spacing:** one 2 px gap between the badge stripes and between ring bars; the outer ring sits
-  6 px inside the major ticks (`RING_TICK_GAP`) so the two never touch. Ring bars are as wide as the
-  badge stripes.
+- **Spacing:** the emblem's three stripes and the M touch, with no gap (`Logo.mc`). The ring bars
+  have a 2 px gap between them so each gauge reads on its own, and are as wide as the emblem's
+  stripes. The outer ring sits 6 px inside the major ticks (`RING_TICK_GAP`) so the two never touch.
 - **Fonts:** three roles (label, value, title), drawn as vector fonts at the pixel sizes
   `FONT_PX_*` in `Theme.mc` (`Fonts.mc` loads them, falling back to the system fonts). The
   date's two lines are stacked from the real font heights (`Dc.getFontHeight`), so they cannot

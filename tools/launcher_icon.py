@@ -26,13 +26,13 @@ col = lambda n: "#%06X" % int(consts[n], 0)
 S = 8                                           # supersample, then shrink for smooth edges
 img = Image.new("RGB", (size * S, size * S), col("BLACK"))
 d = ImageDraw.Draw(img)
-k = (size - 8) / 281 * S                        # the badge spans 281 logo units; leave a 4 px margin
+k = (size - 8) / 266 * S                        # the badge spans 266 logo units (Logo.WIDTH); leave a 4 px margin
 left, top = 4 * S, (size * S - 99 * k) / 2
 P = lambda pts: [(left + (x - 9) * k, top + y * k) for x, y in pts]
-for xt, c in ((66, "BLUE"), (107, "NAVY"), (148, "RED")):
+for xt, c in ((66, "BLUE"), (102, "NAVY"), (138, "RED")):          # Logo.stripeTop: they touch
     d.polygon(P([(xt, 0), (xt + 36, 0), (xt + 36 - 57, 99), (xt - 57, 99)]), fill=col(c))
-M = [(132, 99), (189, 0), (227.5, 0), (227.5, 40), (252, 0), (290, 0), (290, 99),
-     (254.5, 99), (254.5, 58), (229.5, 99), (196.5, 99), (196.5, 58), (171.5, 99)]
+M = [(117, 99), (174, 0), (212.5, 0), (212.5, 40), (237, 0), (275, 0), (275, 99),
+     (239.5, 99), (239.5, 58), (214.5, 99), (181.5, 99), (181.5, 58), (156.5, 99)]       # Logo.mPoints
 d.polygon(P(M), fill=col("WHITE"))
 out = ROOT / "resources" / "drawables" / "launcher_icon.png"
 img.resize((size, size), Image.LANCZOS).save(out)

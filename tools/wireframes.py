@@ -131,15 +131,15 @@ RING_W = int(R * 0.2 / 99 * 36 * 0.866 + 0.5)          # same rounding as ringWi
 PITCH = RING_W + GAP
 TICK_INNER = (R - TICK_INSET) - R * TICK_MAJOR
 RING_OUT = TICK_INNER - RING_TICK_GAP - RING_W / 2.0    # ringOuterR()
-LOGO_STRIPES = [(66, BLUE), (107, NAVY), (148, RED)]    # top-left x, colour
-LOGO_M = [(132, 99), (189, 0), (227.5, 0), (227.5, 40), (252, 0), (290, 0), (290, 99),
-          (254.5, 99), (254.5, 58), (229.5, 99), (196.5, 99), (196.5, 58), (171.5, 99)]
+LOGO_STRIPES = [(66, BLUE), (102, NAVY), (138, RED)]    # top-left x, colour: they touch (Logo.stripeTop)
+LOGO_M = [(117, 99), (174, 0), (212.5, 0), (212.5, 40), (237, 0), (275, 0), (275, 99),
+          (239.5, 99), (239.5, 58), (214.5, 99), (181.5, 99), (181.5, 58), (156.5, 99)]    # Logo.mPoints
 
 
 def draw_badge(s, cy):
     mh = R * 0.2
     k = mh / 99
-    left, top = CX - 281 * k / 2, cy - mh / 2
+    left, top = CX - 266 * k / 2, cy - mh / 2            # Logo.WIDTH
 
     def lp(points):
         return [(left + (x - 9) * k, top + y * k) for x, y in points]
@@ -217,7 +217,7 @@ def draw_card(s, kind):
 def dial_into(s, ox, oy, zones=False, card=None):
     screen(s, ox, oy)
     # ring track + fill: a 60 degree wedge, 240..300, fill runs left to right
-    for i, (c, frac) in enumerate([(METRIC["steps"], .62), (METRIC["active"], .45), (METRIC["body"], .78)]):
+    for i, (c, frac) in enumerate([(METRIC["body"], .78), (METRIC["active"], .45), (METRIC["steps"], .62)]):
         rad = RING_OUT - i * PITCH
         s.arc(CX, CY, rad, 240, 300, DIM[c], RING_W)
         s.arc(CX, CY, rad, 240, 240 + 60 * frac, c, RING_W)

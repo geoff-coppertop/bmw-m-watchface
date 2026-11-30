@@ -32,7 +32,7 @@ module Theme {
     const FONT_PX_TITLE = 32;      // the big line on a card
 
     // ---- dial spacing (pixels unless noted) -------------------------------
-    const GAP = 2;               // between badge stripes and between the ring bars
+    const GAP = 2;               // between the ring bars (the emblem's pieces touch: no gap)
     const RING_TICK_GAP = 6;     // between the outer ring and the major ticks (a visible margin)
     const TICK_INSET = 8;        // outer end of the ticks, in from the dial edge
     const TICK_MAJOR = 0.09;     // major tick length, as a fraction of dial radius

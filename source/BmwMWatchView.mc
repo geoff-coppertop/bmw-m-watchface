@@ -235,18 +235,19 @@ class BmwMWatchView extends WatchUi.WatchFace {
     }
 
     // Three M-colour activity rings inside the lower half of the dial. Each ring is a dim
-    // track in a dark tint of the colour that fills to the bright colour.
-    //   outer light blue = steps, middle dark blue = active minutes,
-    //   inner red        = body battery
+    // track in a dark tint of the colour that fills to the bright colour. Top to bottom they
+    // run in the M emblem's order, blue, navy, red, and the card lists them the same way:
+    //   inner (top)  light blue = steps, middle dark blue = active minutes,
+    //   outer (bottom) red      = body battery
     private function drawBezel(dc as Dc, cx as Numeric, cy as Numeric, r as Numeric) as Void {
         // Ring bars are as wide as the M badge stripes, with the same 2 px gap
         // between bars and between the outer ring and the major ticks.
         var w = Geometry.ringWidth(r);
         var pitch = w + Theme.GAP;
         var ringR = Geometry.ringOuterR(r);
-        drawRing(dc, cx, cy, ringR,             w, _snap.stepsFrac, Theme.metricColor(:steps));
+        drawRing(dc, cx, cy, ringR,             w, _snap.bodyFrac, Theme.metricColor(:body));
         drawRing(dc, cx, cy, ringR - pitch,     w, _snap.activeFrac, Theme.metricColor(:active));
-        drawRing(dc, cx, cy, ringR - 2 * pitch, w, _snap.bodyFrac, Theme.metricColor(:body));
+        drawRing(dc, cx, cy, ringR - 2 * pitch, w, _snap.stepsFrac, Theme.metricColor(:steps));
 
         // minute / hour ticks
         for (var i = 0; i < 60; i++) {
@@ -284,13 +285,13 @@ class BmwMWatchView extends WatchUi.WatchFace {
     // the badge is 99 units tall and spans x = 9..290. Stripes and M share one
     // slant on the left; the M has a vertical right edge, a top valley with a
     // vertical left side, and two right-angled notches along the bottom.
-    // Stripes are 36 wide with an even 5 unit gap, and the M's left edge runs
-    // parallel to them, so every gap is the same top to bottom.
+    // Stripes are 36 wide and touch each other and the M, whose left edge runs
+    // parallel to them (the geometry is in Logo.mc).
     // (Stylised redraw, not the registered logo artwork.)
     private function drawMMark(dc as Dc, cx as Numeric, cy as Numeric, r as Numeric) as Void {
         var mh = r * 0.2;                   // badge height in pixels
         var k = mh / 99.0;                  // pixels per logo unit
-        var left = cx - (281 * k) / 2;      // logo is 281 units wide
+        var left = cx - (Logo.WIDTH * k) / 2;
         var top = cy - mh / 2;
 
         var colors = [Theme.BLUE, Theme.NAVY, Theme.RED];
@@ -299,19 +300,8 @@ class BmwMWatchView extends WatchUi.WatchFace {
             dc.fillPolygon(Logo.stripePoints(i, left, top, k));     // shared with the page header
         }
 
-        var m = [[132, 99], [189, 0], [227.5, 0], [227.5, 40], [252, 0], [290, 0], [290, 99],
-                 [254.5, 99], [254.5, 58], [229.5, 99], [196.5, 99], [196.5, 58], [171.5, 99]];
         dc.setColor(Theme.WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(logoPoints(m, left, top, k));
-    }
-
-    private function logoPoints(pts as Array<Array<Numeric> >, left as Numeric, top as Numeric,
-                                k as Numeric) as Array<[Numeric, Numeric]> {
-        var out = [] as Array<[Numeric, Numeric]>;
-        for (var i = 0; i < pts.size(); i++) {
-            out.add([left + (pts[i][0] - 9) * k, top + pts[i][1] * k]);
-        }
-        return out;
+        dc.fillPolygon(Logo.mPoints(left, top, k));
     }
 
     // Roundel at the hand pivot, ringed by the M-colour arcs of the 50 Years
